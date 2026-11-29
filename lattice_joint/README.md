@@ -1,7 +1,86 @@
+# 默认流程更新：新 IK 目录 + 关节时间时空冲突搜索（2026-11-22）
+
+`python -m lattice_joint.run --model triangular_frame6 --quiet` 现在默认使用：
+
+| 阶段 | 现在（默认） | 之前的主线（归档，仍可运行） |
+|---|---|---|
+| IK 目录 | `merged/catalogue.py`：装配侧 IK → 抓取表 + S/G/A → 装配侧网格检查 → 接近方向预筛 → 取件侧 IK → 取件侧网格检查 | `merged/ik_lazy.py` + `pipeline.build_instance`：装配侧 + 取件侧 IK → S/G/A → 网格自检 → 落座检查（`--catalogue lazy`） |
+| 搜索 | `time_search.py`（基于 `conflict_search.py`）：布局在外、顺序在内；节点内状态网动态规划给出完整方案，只对桌上冲突分枝；代价是关节时间下界 t_acc | `search.py`：欧氏链式代价，桌面定价 `prices.py` + 反向最好优先（`--search lattice`） |
+| 初始上界 | `LatticeSearch.dive` 的反向贪心方案，选最好的抓取，换算成关节时间 | 同一个 dive，欧氏代价 |
+
+```powershell
+python -X utf8 -m lattice_joint.run --model triangular_frame6 --quiet                                    # 默认
+python -X utf8 -m lattice_joint.run --model triangular_frame6 --quiet --catalogue lazy --search lattice  # 之前的主线
+```
+
+- 输出 JSON 新增 `search`、`catalogue`、`objective`（`joint_time_s` 或 `euclid_chain_m`）。时间搜索下 `U`、`root` 是关节时间（秒），`root_euclid` 是状态网的欧氏下界，`U_grasp_check` 是对最终方案重跑抓取动态规划得到的值（应等于 `U`）。
+- 时间搜索不用桌面定价（价格是米），`--no-prices`、`--no-merge` 只对 `--search lattice` 有效；`--no-self-mesh` 只对 `--catalogue lazy` 有效（新目录自己做网格检查）。
+- 新目录的缓存文件名带 `_reordered_v2_z0`，与旧目录（`_lazy_v1`）分开，同一个 `--cache-dir` 下互不覆盖。
+- 归档的模块一律没有删除也没有挪位置：很多实验脚本按原路径导入 `lattice_joint.search`、`lattice_joint.merged.ik_lazy`、`pipeline.build_instance`，它们的缓存也按原样可用。`merged/compare.py` 的 after 模式固定为 `--catalogue lazy --search lattice`，保持它原来比较的含义。
+- 来源：`experiments/spacetime_conflict/`（搜索，2026-11-21）和 `experiments/ik_pipeline/`（目录，2026-11-22），实验目录里的原型文件保持不变。
+
+冷启动全流程，现在的数字全部来自默认入口 `python -m lattice_joint.run`（时间是 `run.main` 墙钟，空缓存）：
+
+| 模型 | 之前的主线：全流程 / 验证后执行 | 现在：全流程 / 验证后执行 | 全流程 | 执行 |
+|---|---|---|---:|---:|
+| frame6 | 226.6 s / 15.52 s（2026-11-21） | 151.7 s / 13.39 s | -33% | -13.7% |
+| frame8 | 317.9 s / 20.93 s（2026-11-22） | 196.8 s / 17.65 s | -38% | -15.7% |
+| castle10 | 1345.7 s / 29.12 s（2026-11-15） | 341.6 s / 21.67 s | -75% | -25.6% |
+
+- 之前主线：frame6 `experiments/spacetime_conflict/_out/frame6_full_20261121_221122/main`，frame8 `experiments/spacetime_conflict/_out/frame8_full_20261122_000107/main`，castle10 `_output/castle10_full_20261115_194730_767632`。
+- 现在：`_output/triangular_frame6_default_20261122_202009`、`_output/triangular_frame8_default_20261122_202242`、`_output/castle10_default_20261122_201003`，每个目录里有 `compare_vs_*.json`。
+- 三个模型的验证全部通过（检查项 49 / 65 / 81），最优值和顺序与实验入口一致：frame6 12.7765 s，frame8 16.8451 s，castle10 20.1882 s。
+
+frame6 / frame8 分阶段（秒）：
+
+| 阶段 | frame6 之前 | frame6 现在 | frame8 之前 | frame8 现在 |
+|---|---:|---:|---:|---:|
+| 场景 + HOME 检查 | 14.5 | 13.0 | 15.2 | 14.5 |
+| IK 目录 | 109.4 | 50.2 | 155.7 | 63.8 |
+| S/G/A | 5.8 | 5.2 | 16.6 | 16.5 |
+| 网格检查 | 44.5 | 38.4 | 51.9 | 42.7 |
+| 选项 / 占地 / Geo | 5.6 | 5.4 | 7.1 | 7.0 |
+| 状态网 | 10.9 | 14.3 | 21.9 | 22.3 |
+| 初始方案 / 下界 | 3.5 | 1.7 | 7.5 | 2.9 |
+| 联合搜索 | 3.1 | 0.5 | 9.6 | 1.3 |
+| 运动验证 | 19.1 | 16.8 | 21.5 | 19.2 |
+| **合计** | **222.1** | **149.8** | **315.8** | **195.2** |
+
+
+castle10 分阶段（秒，主线内部计时）：
+
+| 阶段 | 2026-11-15 之前主线 | 2026-11-22 默认入口 | 差 |
+|---|---:|---:|---:|
+| 场景 + HOME 检查 | 49.0 | 43.1 | -5.9 |
+| IK 目录 | 129.6 | 48.7 | -80.9 |
+| S/G/A | 64.2 | 61.6 | -2.6 |
+| 网格检查 | 35.9 | 28.7 | -7.2 |
+| 选项 / 占地 / Geo | 9.4 | 8.4 | -1.0 |
+| 状态网 | 33.4 | 27.2 | -6.2 |
+| 初始方案 / 下界 | 36.9 | 9.6 | -27.2 |
+| 联合搜索 | 948.5 | 84.4 | -864.1 |
+| 运动验证 | 27.5 | 24.9 | -2.6 |
+| **合计** | **1344.7** | **339.7** | **-1005.0** |
+
+搜索弹出 425,035 → 3,873 次；桌面位姿 1,016 → 1,104；验证 81 项检查都通过，12 段自由运动由 cuRobo 规划。验证后执行 29.12 → 21.67 s（-25.6%）。两者的目标不同：之前是欧氏代价 5.4859 m，现在是关节时间下界 20.1882 s。
+
+# 默认入口更新（2026-11-15）
+
+`python -m lattice_joint.run --model triangular_frame6 --quiet` 现在运行 merged after 全流程，复用实例完成验证。原 `run.py` 原样保存在 `run_before.py`，使用 `python -m lattice_joint.run_before` 运行。
+
+- 新输出：`_output/after/<model>.json`，包含搜索统计、配置、阶段耗时及 `validated` 中的完整验证记录。
+- 新缓存：`_cache/merged/`；可通过 `--cache-dir` 和 `--output-dir` 覆盖。
+- 验证失败或没有完整方案返回非零退出码；搜索达到预算时仍保留 `optimal=false`。
+- 原 `validate.py` 继续处理 before 输出；after 已在同一实例内完成验证。
+- `merged.compare --mode before|after` 为每次运行创建新的时间戳目录，分别执行原全流程和默认新入口。模型、预生成抓取、GPU 编译缓存复用，IK 和网格筛选从空缓存开始。
+- IK 分批与 G 的检查方式存在差异，前后方案不保证相同，实验应同时报告代价和验证结果。
+
+以下为原主线方法与历史结果说明，搜索器与下界方法由新入口继续复用。
+
 # lattice_joint：在"已装集合网"上精确联合搜索装配顺序 × 初始布局
 
-2026-11-02 起作为主线。旧主线 `joint_search`（反向 beam 搜索）保留不动，它的 IK 目录、碰撞检查器和 cuRobo 验证由这里复用。
-来源是实验 `experiments/bls_all_orders_20261031/lattice_search.py`，实验目录里的文件也都保留。
+2026-11-02 至 2026-11-22 作为主线。它复用 `joint_search` 的 IK 目录、碰撞检查器和 cuRobo 验证；`joint_search` 最早的反向 beam 搜索脚本于 2026-11-29 移到本机 `archive/`（不上传）。
+来源是实验 `experiments/bls_all_orders_20261031/lattice_search.py`；该实验目录现在只保留主线仍调用的 `sga_orders.py`、`run.py`，其余脚本在本机 `archive/cleanup_20261129/experiments/`。
 
 ```powershell
 python -X utf8 -m lattice_joint.run                                # 三角框架，逐步打印

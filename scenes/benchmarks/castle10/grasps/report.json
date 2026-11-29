@@ -1,0 +1,82 @@
+{
+  "params": {
+    "model": "castle10",
+    "only": null,
+    "max_samples": 100,
+    "rotation_deg": 15.0,
+    "normal_angle_deg": 175.0,
+    "seed": 0
+  },
+  "parts": {
+    "beam_front": {
+      "grasps": 1780,
+      "top_down": 432,
+      "width_min": 0.029599999524653066,
+      "width_max": 0.050000003054738056,
+      "seconds": 0.9
+    },
+    "beam_rear": {
+      "grasps": 1780,
+      "top_down": 432,
+      "width_min": 0.029599999524653066,
+      "width_max": 0.050000003054738056,
+      "seconds": 1.0
+    },
+    "cross_left": {
+      "grasps": 1105,
+      "top_down": 378,
+      "width_min": 0.02959999952465296,
+      "width_max": 0.08400000303983689,
+      "seconds": 0.6
+    },
+    "cross_right": {
+      "grasps": 1105,
+      "top_down": 378,
+      "width_min": 0.02959999952465296,
+      "width_max": 0.08400000303983689,
+      "seconds": 0.6
+    },
+    "post_fl": {
+      "grasps": 1555,
+      "top_down": 575,
+      "width_min": 0.04999999746680263,
+      "width_max": 0.05800000064074995,
+      "seconds": 1.2
+    },
+    "post_fr": {
+      "grasps": 1555,
+      "top_down": 575,
+      "width_min": 0.04999999746680263,
+      "width_max": 0.05800000064074995,
+      "seconds": 1.2
+    },
+    "post_rl": {
+      "grasps": 1555,
+      "top_down": 575,
+      "width_min": 0.04999999746680263,
+      "width_max": 0.05800000064074995,
+      "seconds": 1.2
+    },
+    "post_rr": {
+      "grasps": 1555,
+      "top_down": 575,
+      "width_min": 0.04999999746680263,
+      "width_max": 0.05800000064074995,
+      "seconds": 1.2
+    },
+    "top_key": {
+      "grasps": 1199,
+      "top_down": 262,
+      "width_min": 0.027600000360980672,
+      "width_max": 0.08399999558925629,
+      "seconds": 0.6
+    },
+    "window_panel": {
+      "grasps": 2009,
+      "top_down": 308,
+      "width_min": 0.036000000759959225,
+      "width_max": 0.07000000633299351,
+      "seconds": 1.3
+    }
+  }
+}

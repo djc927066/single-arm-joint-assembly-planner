@@ -1,0 +1,747 @@
+{
+  "name": "vision10",
+  "units": "metre",
+  "site": [
+    0.3,
+    0.0,
+    0.0
+  ],
+  "table_center": [
+    0.2335,
+    0.0,
+    -0.01
+  ],
+  "table_size": [
+    0.6,
+    0.6,
+    0.02
+  ],
+  "density_kg_m3": 650.0,
+  "parts": {
+    "base": {
+      "name": "开槽定位底板",
+      "role": "fixed",
+      "fixed": true,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.007
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [],
+      "mass_kg": 0.488094464,
+      "stl": "stl_m/base.stl"
+    },
+    "gantry_left": {
+      "name": "左侧开窗立柱",
+      "role": "upright",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.255
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.036000000000000004
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [],
+      "mass_kg": 0.042109600000000004,
+      "stl": "stl_m/gantry_left.stl"
+    },
+    "gantry_right": {
+      "name": "右侧开窗立柱",
+      "role": "upright",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.345
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.036000000000000004
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [],
+      "mass_kg": 0.040924000000000016,
+      "stl": "stl_m/gantry_right.stl"
+    },
+    "gantry_bridge": {
+      "name": "开槽龙门横梁",
+      "role": "bridge",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.076
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "gantry_left",
+        "gantry_right"
+      ],
+      "mass_kg": 0.041017599999999974,
+      "stl": "stl_m/gantry_bridge.stl"
+    },
+    "camera_mount": {
+      "name": "相机调节座",
+      "role": "mount",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.098
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "gantry_bridge"
+      ],
+      "mass_kg": 0.018111600000000005,
+      "stl": "stl_m/camera_mount.stl"
+    },
+    "camera_body": {
+      "name": "工业相机与镜头壳体",
+      "role": "camera",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.059
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.131
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "camera_mount"
+      ],
+      "mass_kg": 0.036933,
+      "stl": "stl_m/camera_body.stl"
+    },
+    "stage_riser": {
+      "name": "滑台安装支座",
+      "role": "riser",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.024999999999999998
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [],
+      "mass_kg": 0.0588068,
+      "stl": "stl_m/stage_riser.stl"
+    },
+    "linear_guide": {
+      "name": "双侧槽直线导轨座",
+      "role": "guide",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.054
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "stage_riser"
+      ],
+      "mass_kg": 0.0379106,
+      "stl": "stl_m/linear_guide.stl"
+    },
+    "slide_carriage": {
+      "name": "阶梯式滑块",
+      "role": "carriage",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.07400000000000001
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "linear_guide"
+      ],
+      "mass_kg": 0.027508000000000005,
+      "stl": "stl_m/slide_carriage.stl"
+    },
+    "fixture_nest": {
+      "name": "工件定位夹具",
+      "role": "fixture",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.096
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "slide_carriage"
+      ],
+      "mass_kg": 0.03344067999999998,
+      "stl": "stl_m/fixture_nest.stl"
+    },
+    "inspection_coupon": {
+      "name": "阶梯检测工件",
+      "role": "workpiece",
+      "fixed": false,
+      "goal_tf": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.11449999999999999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "supports": [
+        "fixture_nest"
+      ],
+      "mass_kg": 0.010566400000000004,
+      "stl": "stl_m/inspection_coupon.stl"
+    }
+  },
+  "example_orders": [
+    [
+      "stage_riser",
+      "gantry_left",
+      "gantry_right",
+      "gantry_bridge",
+      "linear_guide",
+      "slide_carriage",
+      "fixture_nest",
+      "inspection_coupon",
+      "camera_mount",
+      "camera_body"
+    ],
+    [
+      "stage_riser",
+      "gantry_left",
+      "linear_guide",
+      "gantry_right",
+      "slide_carriage",
+      "gantry_bridge",
+      "fixture_nest",
+      "camera_mount",
+      "camera_body",
+      "inspection_coupon"
+    ],
+    [
+      "gantry_left",
+      "gantry_right",
+      "stage_riser",
+      "linear_guide",
+      "slide_carriage",
+      "gantry_bridge",
+      "fixture_nest",
+      "inspection_coupon",
+      "camera_mount",
+      "camera_body"
+    ],
+    [
+      "stage_riser",
+      "gantry_right",
+      "gantry_left",
+      "linear_guide",
+      "slide_carriage",
+      "gantry_bridge",
+      "camera_mount",
+      "fixture_nest",
+      "inspection_coupon",
+      "camera_body"
+    ],
+    [
+      "stage_riser",
+      "gantry_right",
+      "linear_guide",
+      "gantry_left",
+      "gantry_bridge",
+      "slide_carriage",
+      "camera_mount",
+      "fixture_nest",
+      "camera_body",
+      "inspection_coupon"
+    ],
+    [
+      "stage_riser",
+      "gantry_left",
+      "linear_guide",
+      "gantry_right",
+      "gantry_bridge",
+      "camera_mount",
+      "slide_carriage",
+      "fixture_nest",
+      "camera_body",
+      "inspection_coupon"
+    ]
+  ],
+  "example_layout": {
+    "linear_guide": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.018500000000000003
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2600000000000005
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.010000000000000002
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "stage_riser": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.12849999999999995
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2500000000000005
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.018999999999999996
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "gantry_bridge": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.24349999999999988
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2650000000000005
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.009999999999999995
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "slide_carriage": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.3584999999999998
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2550000000000005
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.010000000000000009
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "fixture_nest": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.4334999999999998
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2550000000000005
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.011999999999999997
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_body": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        -0.021499999999999984
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.25499999999999995
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.021000000000000005
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_mount": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.048499999999999974
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.25999999999999995
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.01200000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "gantry_left": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.11349999999999995
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.24999999999999994
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.030000000000000006
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "gantry_right": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.16849999999999993
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.25499999999999995
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.030000000000000006
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "inspection_coupon": [
+      [
+        1.0,
+        -0.0,
+        0.0,
+        0.22349999999999987
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.26499999999999996
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.011499999999999996
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+}

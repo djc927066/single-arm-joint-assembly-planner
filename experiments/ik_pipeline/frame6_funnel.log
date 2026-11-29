@@ -1,0 +1,64 @@
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: post_A@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: post_B@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: post_C@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: beam_AB@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: beam_BC@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: beam_CA@goal
+Mesh already in cache, reusing existing instance: base
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+merged S/G/A pass: 17 states, 30 feasible edges, 24 rejected, 48 orders; best xi 2.1506 by 8 order(s); S 0 sweeps 0.0s (57 cached), A 0.1s, contact pairs 28 1.1s  (1s)
+options: post_A 145 poses / 1054 (pose, grasp) / 123 grasps, post_B 135 poses / 1051 (pose, grasp) / 66 grasps, post_C 103 poses / 816 (pose, grasp) / 80 grasps, beam_AB 116 poses / 902 (pose, grasp) / 58 grasps, beam_BC 108 poses / 831 (pose, grasp) / 62 grasps, beam_CA 104 poses / 791 (pose, grasp) / 73 grasps
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+E:\Projects\single-arm-joint-assembly-planner\lattice_joint\geometry.py:186: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Indexing.cu:1469.)
+  lo.index_reduce_(0, o, a, "amin")
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+beam_AB: library 1630 -> insert reachable 164 -> free 164 -> preins/retreat 149; pick attempts 62729 ({'unreachable': 45733, 'collides': 5051, 'no_hover': 3931, 'feasible': 8014}); (orient, grasp) pairs 1788, never feasible 1128 (677 never reachable) taking 37749 attempts; attempts on goal-mesh-rejected grasps 23576; options 902 from 134 feasible grasps; probe {1: {'skipped': 54931, 'skipped_share': 0.8756874810693619, 'lost_feasible': 5063, 'lost_options': 541}, 2: {'skipped': 52391, 'skipped_share': 0.8351958424333243, 'lost_feasible': 4672, 'lost_options': 502}, 3: {'skipped': 50261, 'skipped_share': 0.8012402557031039, 'lost_feasible': 4541, 'lost_options': 477}}  (3.6+18.6s)
+beam_BC: library 1560 -> insert reachable 332 -> free 332 -> preins/retreat 265; pick attempts 113685 ({'unreachable': 90642, 'collides': 4474, 'no_hover': 5083, 'feasible': 13486}); (orient, grasp) pairs 3180, never feasible 2203 (1459 never reachable) taking 75647 attempts; attempts on goal-mesh-rejected grasps 59631; options 831 from 241 feasible grasps; probe {1: {'skipped': 99062, 'skipped_share': 0.871372652504728, 'lost_feasible': 7678, 'lost_options': 451}, 2: {'skipped': 93470, 'skipped_share': 0.8221841052029731, 'lost_feasible': 6542, 'lost_options': 451}, 3: {'skipped': 89378, 'skipped_share': 0.7861899107182126, 'lost_feasible': 6208, 'lost_options': 393}}  (1.1+34.8s)
+beam_CA: library 1756 -> insert reachable 252 -> free 252 -> preins/retreat 205; pick attempts 81180 ({'unreachable': 65737, 'collides': 4376, 'no_hover': 3351, 'feasible': 7716}); (orient, grasp) pairs 2460, never feasible 1779 (1156 never reachable) taking 55306 attempts; attempts on goal-mesh-rejected grasps 20592; options 791 from 184 feasible grasps; probe {1: {'skipped': 74876, 'skipped_share': 0.9223454052722345, 'lost_feasible': 5238, 'lost_options': 442}, 2: {'skipped': 71042, 'skipped_share': 0.8751170238975117, 'lost_feasible': 4430, 'lost_options': 428}, 3: {'skipped': 67189, 'skipped_share': 0.8276545947277655, 'lost_feasible': 4025, 'lost_options': 344}}  (1.1+27.3s)
+post_A: library 1928 -> insert reachable 386 -> free 341 -> preins/retreat 249; pick attempts 57768 ({'unreachable': 42919, 'collides': 2532, 'no_hover': 2122, 'feasible': 10195}); (orient, grasp) pairs 2988, never feasible 2097 (1147 never reachable) taking 37918 attempts; attempts on goal-mesh-rejected grasps 0; options 1054 from 249 feasible grasps; probe {1: {'skipped': 41966, 'skipped_share': 0.7264575543553524, 'lost_feasible': 2054, 'lost_options': 221}, 2: {'skipped': 37946, 'skipped_share': 0.6568688547292618, 'lost_feasible': 1130, 'lost_options': 157}, 3: {'skipped': 35131, 'skipped_share': 0.6081394543692009, 'lost_feasible': 942, 'lost_options': 106}}  (1.5+15.5s)
+post_B: library 2188 -> insert reachable 237 -> free 193 -> preins/retreat 89; pick attempts 22962 ({'unreachable': 13995, 'collides': 1225, 'no_hover': 1127, 'feasible': 6615}); (orient, grasp) pairs 1068, never feasible 629 (469 never reachable) taking 11810 attempts; attempts on goal-mesh-rejected grasps 0; options 1051 from 89 feasible grasps; probe {1: {'skipped': 15854, 'skipped_share': 0.6904450831809076, 'lost_feasible': 2009, 'lost_options': 242}, 2: {'skipped': 12391, 'skipped_share': 0.5396306941904015, 'lost_feasible': 577, 'lost_options': 157}, 3: {'skipped': 10800, 'skipped_share': 0.47034230467729293, 'lost_feasible': 148, 'lost_options': 28}}  (2.4+5.0s)
+post_C: library 2510 -> insert reachable 466 -> free 399 -> preins/retreat 241; pick attempts 55912 ({'unreachable': 40424, 'collides': 3902, 'no_hover': 1635, 'feasible': 9951}); (orient, grasp) pairs 2892, never feasible 2140 (1132 never reachable) taking 38098 attempts; attempts on goal-mesh-rejected grasps 0; options 816 from 241 feasible grasps; probe {1: {'skipped': 43002, 'skipped_share': 0.7691014451280583, 'lost_feasible': 3076, 'lost_options': 139}, 2: {'skipped': 38024, 'skipped_share': 0.6800686793532694, 'lost_feasible': 1438, 'lost_options': 96}, 3: {'skipped': 34101, 'skipped_share': 0.6099048504793246, 'lost_feasible': 865, 'lost_options': 36}}  (1.5+12.9s)

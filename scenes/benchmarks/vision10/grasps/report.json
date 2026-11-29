@@ -1,0 +1,82 @@
+{
+  "params": {
+    "model": "vision10",
+    "only": null,
+    "max_samples": 100,
+    "rotation_deg": 15.0,
+    "normal_angle_deg": 175.0,
+    "seed": 0
+  },
+  "parts": {
+    "camera_body": {
+      "grasps": 1584,
+      "top_down": 396,
+      "width_min": 0.051999999657273296,
+      "width_max": 0.06600000195205212,
+      "seconds": 0.5
+    },
+    "camera_mount": {
+      "grasps": 1301,
+      "top_down": 234,
+      "width_min": 0.025999999586492812,
+      "width_max": 0.0740000032633543,
+      "seconds": 0.4
+    },
+    "fixture_nest": {
+      "grasps": 1728,
+      "top_down": 270,
+      "width_min": 0.038999999389052395,
+      "width_max": 0.07600000359117985,
+      "seconds": 0.5
+    },
+    "gantry_bridge": {
+      "grasps": 1913,
+      "top_down": 306,
+      "width_min": 0.03799999922513962,
+      "width_max": 0.046000002399087,
+      "seconds": 0.5
+    },
+    "gantry_left": {
+      "grasps": 1152,
+      "top_down": 360,
+      "width_min": 0.04600000053644181,
+      "width_max": 0.08000000424683094,
+      "seconds": 0.6
+    },
+    "gantry_right": {
+      "grasps": 1344,
+      "top_down": 396,
+      "width_min": 0.0499999974668026,
+      "width_max": 0.08000000424683094,
+      "seconds": 0.5
+    },
+    "inspection_coupon": {
+      "grasps": 1028,
+      "top_down": 234,
+      "width_min": 0.033000000268220905,
+      "width_max": 0.05600000031292439,
+      "seconds": 0.2
+    },
+    "linear_guide": {
+      "grasps": 1320,
+      "top_down": 198,
+      "width_min": 0.03000000070780516,
+      "width_max": 0.05200000710785389,
+      "seconds": 0.4
+    },
+    "slide_carriage": {
+      "grasps": 1848,
+      "top_down": 216,
+      "width_min": 0.023999999724328532,
+      "width_max": 0.0819999971240759,
+      "seconds": 0.4
+    },
+    "stage_riser": {
+      "grasps": 1794,
+      "top_down": 397,
+      "width_min": 0.05799999691545964,
+      "width_max": 0.0740000069886446,
+      "seconds": 0.4
+    }
+  }
+}

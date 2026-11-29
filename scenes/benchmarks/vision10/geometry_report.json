@@ -1,0 +1,17 @@
+{
+  "parts": 10,
+  "levels": {
+    "static": {
+      "states": 42,
+      "transitions": 77,
+      "orders": 504
+    },
+    "insertion": {
+      "states": 42,
+      "transitions": 77,
+      "orders": 504
+    }
+  },
+  "motion_validation": null,
+  "scope": "Geometry/support/insertion only; see the separate full-pipeline result."
+}

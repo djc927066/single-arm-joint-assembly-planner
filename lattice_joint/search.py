@@ -1,5 +1,9 @@
 """Reverse best-first search on the lattice with incumbent pruning (steps 3 to 5).
 
+ARCHIVED 2026-11-22: mainline search from 2026-11-02 to 2026-11-22 (Euclidean chain cost), kept unchanged and run
+with lattice_joint.run --search lattice. The default search is now time_search.TimeConflictSearch, which still uses
+LatticeSearch.dive (reverse greedy) for its incumbent.
+
 Node = (R undecided, suffix = decided (part, pose) in forward order, g = exact cost of the suffix
 from its head on, the return to HOME included). Child = choose p as the last of R (an arrow
 R \\ {p} --p--> R of the lattice) and its pose x. Priority

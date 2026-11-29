@@ -1,0 +1,65 @@
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: post_A@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: post_B@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: post_C@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: beam_AB@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: beam_BC@goal
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: beam_CA@goal
+Mesh already in cache, reusing existing instance: base
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+[INFO] flatsurface loaded: wrs.manipulation.placement.flatsurface
+merged S/G/A pass: 17 states, 30 feasible edges, 24 rejected, 48 orders; best xi 2.1506 by 8 order(s); S 0 sweeps 0.0s (57 cached), A 0.1s, contact pairs 28 1.0s  (1s)
+options: post_A 145 poses / 1054 (pose, grasp) / 123 grasps, post_B 135 poses / 1051 (pose, grasp) / 66 grasps, post_C 103 poses / 816 (pose, grasp) / 80 grasps, beam_AB 116 poses / 902 (pose, grasp) / 58 grasps, beam_BC 108 poses / 831 (pose, grasp) / 62 grasps, beam_CA 104 poses / 791 (pose, grasp) / 73 grasps
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+E:\Projects\single-arm-joint-assembly-planner\lattice_joint\geometry.py:186: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\cuda\Indexing.cu:1469.)
+  lo.index_reduce_(0, o, a, "amin")
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+Mesh already in cache, reusing existing instance: base
+beam_AB  base   18.4s   62729 IK | filtered    4.7s   24093 IK | usable after mesh checks 4779 vs 4759 (missing 56, extra 36) | positions 43 vs 42
+beam_BC  base   34.0s  114114 IK | filtered    3.3s   28631 IK | usable after mesh checks 6183 vs 6226 (missing 10, extra 53) | positions 42 vs 42
+beam_CA  base   27.2s   81180 IK | filtered    7.9s   33869 IK | usable after mesh checks 5616 vs 5688 (missing 1, extra 73) | positions 42 vs 42
+post_A   base   15.7s   57768 IK | filtered   10.5s   44646 IK | usable after mesh checks 10199 vs 10212 (missing 13, extra 26) | positions 40 vs 40
+post_B   base    5.1s   22962 IK | filtered    4.0s   15397 IK | usable after mesh checks 6616 vs 6621 (missing 2, extra 7) | positions 40 vs 40
+post_C   base   14.2s   55912 IK | filtered    9.5s   41772 IK | usable after mesh checks 9944 vs 9935 (missing 22, extra 13) | positions 40 vs 40
+total pick side: base 114.6s / 394665 IK, filtered 40.0s / 188408 IK  (65.1% less time)

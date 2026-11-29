@@ -1,0 +1,116 @@
+{
+  "model": "vision10",
+  "pipeline": "after",
+  "U": 5.068823704327832,
+  "optimal": true,
+  "n_orders": 504,
+  "n_arrows": 77,
+  "n_poses": 1387,
+  "pops": 186544,
+  "wall_s": 344.5653355000004,
+  "order": [
+    "gantry_left",
+    "gantry_right",
+    "gantry_bridge",
+    "camera_mount",
+    "camera_body",
+    "stage_riser",
+    "linear_guide",
+    "slide_carriage",
+    "fixture_nest",
+    "inspection_coupon"
+  ],
+  "layout": [
+    [
+      "gantry_left",
+      0,
+      "0.218,0.000,yaw0,identity"
+    ],
+    [
+      "gantry_right",
+      168,
+      "0.432,-0.183,yaw0,identity"
+    ],
+    [
+      "gantry_bridge",
+      108,
+      "0.356,-0.214,yaw0,rot90_13"
+    ],
+    [
+      "camera_mount",
+      14,
+      "0.371,-0.153,yaw0,identity"
+    ],
+    [
+      "camera_body",
+      106,
+      "0.218,-0.076,yaw0,identity"
+    ],
+    [
+      "stage_riser",
+      81,
+      "0.295,0.183,yaw0,identity"
+    ],
+    [
+      "linear_guide",
+      20,
+      "0.371,0.153,yaw0,rot90_14"
+    ],
+    [
+      "slide_carriage",
+      141,
+      "0.432,0.153,yaw0,identity"
+    ],
+    [
+      "fixture_nest",
+      89,
+      "0.218,0.076,yaw0,fs_03"
+    ],
+    [
+      "inspection_coupon",
+      39,
+      "0.234,0.137,yaw0,fs_05"
+    ]
+  ],
+  "seconds": {
+    "sga_setup": 0.5596442000005482,
+    "problem": 137.49613930000032,
+    "problem_parts": {
+      "scene_s": 25.550139399999352,
+      "home_checks_s": 7.602537300000222,
+      "ik_catalogue_s": 100.92475270000068,
+      "bounds_s": 3.3822675000001254
+    },
+    "contacts_wait": 1.6199999663513154e-05,
+    "contacts_prefetch": 7.608659700000317,
+    "grasp_table": 0.0641871000007086,
+    "sga_pass": 29.458243300000504,
+    "mesh_checks": 31.538944900000388,
+    "options": 8.250402800000302,
+    "lattice": 27.560218600000553,
+    "bound": 7.154949099999612,
+    "search": 73.41993860000002,
+    "validate": 26.751488100000643,
+    "validate_fit": 19.22906359999979,
+    "total": 342.3189948999998
+  },
+  "date": "2026-11-15",
+  "validation_passed": true,
+  "check_rows": 81,
+  "execution_time_s": 26.15162099289479,
+  "stl_sha256": {
+    "base.stl": "6c124a072db371ae11607ffad11ccee613fc3c9e2541305c677709564c9bccd2",
+    "camera_body.stl": "4275ef74052372e018dfd82cd42b9082d8378a3699d999fb41d4ab76e6eaa2ba",
+    "camera_mount.stl": "70e578d514d5ed4a8d9818b190ade7d34eeb14bd0db2bc8aa2259210fc0ddc2f",
+    "fixture_nest.stl": "6824c7d94ec75f4831bed6b2833938f9428ad75eb56519abfc5d01a8133b5161",
+    "gantry_bridge.stl": "70e9f151167bdac5494ab62221cee9a4da89869e5fe41b65fc58da1e26715062",
+    "gantry_left.stl": "c9b4bce4e272e4787bc22665c7cb8e8d51d96f37b2a7f4fff622d39fdb7c0483",
+    "gantry_right.stl": "60338c56ad8b1cd2ce48b8fe88c09bd4ded46e124189d52de839b6eddc0521ed",
+    "inspection_coupon.stl": "48c6c2906679d880eadc97bfcdbb3af6649ee9e3beab7accaf3d1c64b26121c7",
+    "linear_guide.stl": "6f7d14a6b2cec7faefd0b1d8fdf0d9a19a707479954c0b37d8d9e932409a0171",
+    "slide_carriage.stl": "c3e3c1df19dd4baefecc228312f8df1116d29151a695ab884c17fab8ebd67501",
+    "stage_riser.stl": "626aef99fabe0e3ae962a2de721e77f2eec83632d17ddb0adb0b3d9895b3bc7a"
+  },
+  "source_sha256": "92a636adda0a2355bd59bb9a3feccf6b3b45538c4a82dda7bc27a1a2da4f571b",
+  "scope": "after full pipeline from empty experiment cache; excludes interpreter startup, asset export and grasp generation"
+}

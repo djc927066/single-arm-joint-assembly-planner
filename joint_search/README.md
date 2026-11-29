@@ -1,5 +1,7 @@
 # joint_search：反向联合搜索装配顺序、初始布局与装配抓法
 
+> **2026-11-29 整理**：这里现在只保留主线 `lattice_joint` 复用的部分：`problem.py`（场景问题、HOME、关节时间 t_acc）、`screen.py`（IK 工具与目录缓存）、`expand.py`（固定段与碰撞行）、`validate.py`（cuRobo 执行验证）、`wrs_check.py`（网格检查）。最早的反向 beam 搜索（`search.py`、`search_delayed.py`、`run_frame.py`）和诊断、画图脚本已移到本机 `archive/cleanup_20261129/joint_search_beam/`，不再上传；下文描述的是那一版方法，留作记录。
+
 第一版，2026-10-16。三角框架（6 个零件，48 种静态稳定顺序，每个零件 40 个候选位姿、8 种装配抓法），桌上只有零件做障碍。
 
 ```powershell

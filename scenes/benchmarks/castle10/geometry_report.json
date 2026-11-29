@@ -1,0 +1,73 @@
+{
+  "parts": {
+    "base": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 212,
+      "volume_mm3": 523617.28
+    },
+    "post_fl": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 640,
+      "volume_mm3": 90400.0
+    },
+    "post_fr": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 640,
+      "volume_mm3": 90400.0
+    },
+    "post_rl": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 640,
+      "volume_mm3": 90400.0
+    },
+    "post_rr": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 640,
+      "volume_mm3": 90400.0
+    },
+    "beam_front": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 360,
+      "volume_mm3": 81574.4
+    },
+    "beam_rear": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 360,
+      "volume_mm3": 81574.4
+    },
+    "cross_left": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 500,
+      "volume_mm3": 103434.24
+    },
+    "cross_right": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 500,
+      "volume_mm3": 103434.24
+    },
+    "window_panel": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 528,
+      "volume_mm3": 175060.8
+    },
+    "top_key": {
+      "watertight": true,
+      "connected": true,
+      "triangles": 392,
+      "volume_mm3": 89261.12
+    }
+  },
+  "final_interpenetration": false,
+  "declared_bearing_faces_present": true,
+  "scope": "Geometry only. No IK, grasp generation, force equilibrium, order search or motion experiment."
+}

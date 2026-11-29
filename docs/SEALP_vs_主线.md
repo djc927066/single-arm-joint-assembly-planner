@@ -53,7 +53,7 @@
 加载用 `infer_assembly_ga.py: _build_searcher`（约 200 行起）：asmdef、config、grasp 文件夹、`table_margin=0.06`、`preassemble_first_part=True`（第一个零件直接放在装配位，不参与布局）。
 
 ### 主线
-入口 `joint_search/run_frame.py: main()`（17 行）。
+入口 `joint_search/run_frame.py: main()`（17 行）。（本文写于早期 beam 搜索阶段；`run_frame.py` 于 2026-11-29 移到本机 `archive/`，现在的主线入口是 `python -m lattice_joint.run`。）
 
 ```
 python -m joint_search.run_frame --model triangular_frame6 --B 10 --M 5 --N 5 --penalty --detax
